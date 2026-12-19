@@ -28,8 +28,19 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
-        ndk.abiFilters.addAll(listOf("arm64-v8a", "x86_64"))
+        ndk.abiFilters.add("arm64-v8a")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isDebuggable = false
+            isJniDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
     }
 
     if (lyricDocuments) {
